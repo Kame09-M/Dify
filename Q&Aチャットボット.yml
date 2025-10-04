@@ -1,0 +1,380 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: Q&Aチャットボット
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.5.5@95ddc30a9d18c303cf403449bbe7da7dd60733c4cb6d985ab4b6168ff5cc3c44
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1759228367709-source-1759229051759-target
+      source: '1759228367709'
+      sourceHandle: source
+      target: '1759229051759'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1759229051759-source-1759230138419-target
+      selected: false
+      source: '1759229051759'
+      sourceHandle: source
+      target: '1759230138419'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1759230138419-source-1759230306620-target
+      source: '1759230138419'
+      sourceHandle: source
+      target: '1759230306620'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1759230306620-false-1759230381801-target
+      source: '1759230306620'
+      sourceHandle: 'false'
+      target: '1759230381801'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1759230306620-true-17592304916340-target
+      source: '1759230306620'
+      sourceHandle: 'true'
+      target: '17592304916340'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 17592304916340-source-1759230602135-target
+      source: '17592304916340'
+      sourceHandle: source
+      target: '1759230602135'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: variable-aggregator
+      id: 1759230381801-source-1759230602135-target
+      source: '1759230381801'
+      sourceHandle: source
+      target: '1759230602135'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: answer
+      id: 1759230602135-source-1759229225958-target
+      source: '1759230602135'
+      sourceHandle: source
+      target: '1759229225958'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 開始
+        type: start
+        variables: []
+      height: 52
+      id: '1759228367709'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - mO0CjoEqDnlsIKWff4KpX6+Ig7AyAuPlxnC7Rw+0Bh5EDAjN8fjOa+hrgs3JgThx
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: gemini-embedding-exp-03-07
+              embedding_provider_name: langgenius/gemini/google
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - '1759228367709'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知識検索
+        type: knowledge-retrieval
+      height: 90
+      id: '1759229051759'
+      position:
+        x: 394.79903929374007
+        y: 282
+      positionAbsolute:
+        x: 394.79903929374007
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1759230602135.output#}}'
+        selected: false
+        title: 回答
+        type: answer
+        variables: []
+      height: 103
+      id: '1759229225958'
+      position:
+        x: 1910.9308209347976
+        y: 273.0133483871865
+      positionAbsolute:
+        x: 1910.9308209347976
+        y: 273.0133483871865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1759229051759'
+          - result
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 37593108-6ef0-40e9-b3ac-a7f4f9333554
+          role: system
+          text: '{{#context#}}は{{#sys.query#}}の質問に答えるのに役立ちますか？YesかNo'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1759230138419'
+      position:
+        x: 706.4976090738073
+        y: 330.1016286764754
+      positionAbsolute:
+        x: 706.4976090738073
+        y: 330.1016286764754
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 30d26417-4e2f-4f88-addc-257041602302
+            value: 'Yes'
+            varType: string
+            variable_selector:
+            - '1759230138419'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 124
+      id: '1759230306620'
+      position:
+        x: 972.5599638104542
+        y: 330.1016286764754
+      positionAbsolute:
+        x: 972.5599638104542
+        y: 330.1016286764754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: 申し訳ありませんが、その内容に関する情報がありません。
+        title: テンプレート
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1759230138419'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1759230381801'
+      position:
+        x: 1280.9019012098693
+        y: 411.4898253023053
+      positionAbsolute:
+        x: 1280.9019012098693
+        y: 411.4898253023053
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1759229051759'
+          - result
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5-chat-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 83a6350f-326e-46af-986b-2bfa3245c586
+          role: system
+          text: '{{#context#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17592304916340'
+      position:
+        x: 1280.9019012098693
+        y: 273.0133483871865
+      positionAbsolute:
+        x: 1280.9019012098693
+        y: 273.0133483871865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: string
+        selected: false
+        title: 変数集約器
+        type: variable-aggregator
+        variables:
+        - - '17592304916340'
+          - text
+        - - '1759230381801'
+          - output
+      height: 135
+      id: '1759230602135'
+      position:
+        x: 1582.9019012098693
+        y: 273.0133483871865
+      positionAbsolute:
+        x: 1582.9019012098693
+        y: 273.0133483871865
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -577.8516168594196
+      y: 102.68097464689588
+      zoom: 0.5951287239278718
+  rag_pipeline_variables: []
