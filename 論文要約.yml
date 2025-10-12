@@ -1,0 +1,547 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 論文要約
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1759581787511-source-1759581867632-target
+      source: '1759581787511'
+      sourceHandle: source
+      target: '1759581867632'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: llm
+      id: 1759581867632-source-1759581890134-target
+      source: '1759581867632'
+      sourceHandle: source
+      target: '1759581890134'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1759581787511-source-1759581967050-target
+      source: '1759581787511'
+      sourceHandle: source
+      target: '1759581967050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1759581967050-source-1759582085919-target
+      source: '1759581967050'
+      sourceHandle: source
+      target: '1759582085919'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1759582085919-source-1759582166321-target
+      source: '1759582085919'
+      sourceHandle: source
+      target: '1759582166321'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1759581890134-source-1759582734761-target
+      source: '1759581890134'
+      sourceHandle: source
+      target: '1759582734761'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: tool
+      id: 1759582166321-source-1759582829414-target
+      source: '1759582166321'
+      sourceHandle: source
+      target: '1759582829414'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1759582829414-source-1759582734761-target
+      source: '1759582829414'
+      sourceHandle: source
+      target: '1759582734761'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1759582734761-source-1759582946097-target
+      source: '1759582734761'
+      sourceHandle: source
+      target: '1759582946097'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 開始
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: url
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: url
+      height: 88
+      id: '1759581787511'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP リクエスト
+        type: http-request
+        url: '{{#1759581787511.url#}}'
+        variables: []
+      height: 124
+      id: '1759581867632'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1759581867632'
+          - body
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5-chat-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 8b895d0a-fc62-4035-ba9a-781cdbfc3d20
+          role: system
+          text: '{{#context#}}
+
+            この文章の内容を要約してください。'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1759581890134'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\ndef main(arxiv_url: str) -> dict:\n    pattern = r\"(?:arxiv\\\
+          .org/abs/)?(\\d+\\.\\d+)\"\n    match = re.search(pattern, arxiv_url)\n\
+          \    if match:\n        arxiv_id = match.group(1)\n        return {\"arxiv_id\"\
+          : arxiv_id}\n    else:\n        return {\"arxiv_id\": None}\n"
+        code_language: python3
+        outputs:
+          arxiv_id:
+            children: null
+            type: string
+        selected: false
+        title: ID抽出
+        type: code
+        variables:
+        - value_selector:
+          - '1759581787511'
+          - url
+          value_type: string
+          variable: arxiv_url
+      height: 52
+      id: '1759581967050'
+      position:
+        x: 382
+        y: 445
+      positionAbsolute:
+        x: 382
+        y: 445
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def generate_url(arxiv_id: str) -> dict:\n    url = f\"https://api.semanticscholar.org/graph/v1/paper/arXiv:{arxiv_id}?fields=title,citationCount,publicationDate\"\
+          \n    return {\"url\": url}\n\ndef main(arxiv_id: str) -> dict:\n    return\
+          \ generate_url(arxiv_id)\n"
+        code_language: python3
+        outputs:
+          url:
+            children: null
+            type: string
+        selected: false
+        title: URL作成
+        type: code
+        variables:
+        - value_selector:
+          - '1759581967050'
+          - arxiv_id
+          value_type: string
+          variable: arxiv_id
+      height: 52
+      id: '1759582085919'
+      position:
+        x: 684
+        y: 445
+      positionAbsolute:
+        x: 684
+        y: 445
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: arxiv_id:{{#1759581967050.arxiv_id#}}
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          connect: 15
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+          read: 15
+        title: HTTP リクエスト 2
+        type: http-request
+        url: '{{#1759582085919.url#}}'
+        variables: []
+      height: 124
+      id: '1759582166321'
+      position:
+        x: 986
+        y: 445
+      positionAbsolute:
+        x: 986
+        y: 445
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON Parse
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: 1
+        tool_description: A tool for extracting JSON objects
+        tool_label: JSON Parse
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1759582166321.body#}}'
+          json_filter:
+            type: mixed
+            value: citationCount
+        type: tool
+      height: 88
+      id: '1759582829414'
+      position:
+        x: 1288
+        y: 445
+      positionAbsolute:
+        x: 1288
+        y: 445
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: '引用数は{{count}}件です。
+
+          要約した内容は以下の通りです。
+
+          {{ text }}'
+        title: テンプレート
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1759581890134'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1759582829414'
+          - text
+          value_type: string
+          variable: count
+      height: 52
+      id: '1759582734761'
+      position:
+        x: 1616.24945427495
+        y: 282
+      positionAbsolute:
+        x: 1616.24945427495
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1759582734761'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 終了
+        type: end
+      height: 88
+      id: '1759582946097'
+      position:
+        x: 1918.24945427495
+        y: 282
+      positionAbsolute:
+        x: 1918.24945427495
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -704.289838813464
+      y: 199.54685063648736
+      zoom: 0.5474022986610817
+  rag_pipeline_variables: []

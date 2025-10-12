@@ -1,0 +1,740 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: YouTube動画要約
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.2@dde6d7b676ccdcea89206d29232181a840170c19277d3d978e27cd1e3c92c707
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/searchapi:0.0.2@9f82297358629df55c7d975e97fb56ebe56bf6db113724de2e48a8bb84b1f662
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1760265280699-source-1760266884764-target
+      source: '1760265280699'
+      sourceHandle: source
+      target: '1760266884764'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1760266884764-source-1760267092511-target
+      source: '1760266884764'
+      sourceHandle: source
+      target: '1760267092511'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: tool
+      id: 1760267092511-source-1760268201419-target
+      source: '1760267092511'
+      sourceHandle: source
+      target: '1760268201419'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1760268201419-source-1760268456634-target
+      source: '1760268201419'
+      sourceHandle: source
+      target: '1760268456634'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1760268456634-source-1760268818382-target
+      source: '1760268456634'
+      sourceHandle: source
+      target: '1760268818382'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: tool
+      id: 1760267092511-source-1760268946249-target
+      source: '1760267092511'
+      sourceHandle: source
+      target: '1760268946249'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1760268818382-source-1760269002720-target
+      source: '1760268818382'
+      sourceHandle: source
+      target: '1760269002720'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1760268946249-source-1760269002720-target
+      source: '1760268946249'
+      sourceHandle: source
+      target: '1760269002720'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1760269002720--1760269069831-target
+      source: '1760269002720'
+      sourceHandle: source
+      target: '1760269069831'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 開始
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: channelId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: channelId
+        - default: ''
+          hint: ''
+          label: PublishedAfter
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: PublishedAfter
+        - default: ''
+          hint: ''
+          label: PublishedBefore
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: PublishedBefore
+      height: 140
+      id: '1760265280699'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "from datetime import datetime, timedelta, timezone\n\ndef validate_and_format_time(input_time:\
+          \ str) -> datetime:\n    return datetime.strptime(input_time, \"%Y-%m-%d-%H:%M\"\
+          ).replace(tzinfo=timezone(timedelta(hours=9)))\n\ndef convert_to_utc_range(PublishedAfter:\
+          \ str, PublishedBefore: str) -> dict:\n    try:\n        jst_after = validate_and_format_time(PublishedAfter)\n\
+          \        jst_before = validate_and_format_time(PublishedBefore)\n      \
+          \  utc_after = jst_after.astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\"\
+          )\n        utc_before = jst_before.astimezone(timezone.utc).strftime(\"\
+          %Y-%m-%dT%H:%M:%SZ\")\n        return {\"PublishedAfterUTC\": utc_after,\
+          \ \"PublishedBeforeUTC\": utc_before}\n    except ValueError as e:\n   \
+          \     return {\"error\": str(e)}\n\ndef main(PublishedAfter: str, PublishedBefore:\
+          \ str) -> dict:\n    return convert_to_utc_range(PublishedAfter, PublishedBefore)"
+        code_language: python3
+        outputs:
+          PublishedAfterUTC:
+            children: null
+            type: string
+          PublishedBeforeUTC:
+            children: null
+            type: string
+        selected: false
+        title: 世界標準時変換
+        type: code
+        variables:
+        - value_selector:
+          - '1760265280699'
+          - PublishedAfter
+          value_type: string
+          variable: PublishedAfter
+        - value_selector:
+          - '1760265280699'
+          - PublishedBefore
+          value_type: string
+          variable: PublishedBefore
+      height: 52
+      id: '1760266884764'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'channelId:{{#1760265280699.channelId#}}
+
+          part:snippet,id
+
+          order:date
+
+          maxResults:1
+
+          type:video
+
+          PublishedAfter:{{#1760266884764.PublishedAfterUTC#}}
+
+          PublishedBefore:{{#1760266884764.PublishedBeforeUTC#}}
+
+          key:AIzaSyBz1R_gEQuRd5qPeCWIiBeQVP-NjphAA7k'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP リクエスト
+        type: http-request
+        url: https://www.googleapis.com/youtube/v3/search
+        variables: []
+      height: 138
+      id: '1760267092511'
+      position:
+        x: 683.398817018232
+        y: 282
+      positionAbsolute:
+        x: 683.398817018232
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON Parse
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: 1
+        tool_description: A tool for extracting JSON objects
+        tool_label: JSON Parse
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1760267092511.body#}}'
+          json_filter:
+            type: mixed
+            value: items[0]["id"]["videoId"]
+        type: tool
+      height: 88
+      id: '1760268201419'
+      position:
+        x: 986
+        y: 282
+      positionAbsolute:
+        x: 986
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Used to define the video you want to search. You can find the video
+              id's in YouTube page that appears in URL. For example - https://www.youtube.com/watch?v=video_id.
+            ja_JP: Used to define the video you want to search. You can find the video
+              id's in YouTube page that appears in URL. For example - https://www.youtube.com/watch?v=video_id.
+            pt_BR: Used to define the video you want to search. You can find the video
+              id's in YouTube page that appears in URL. For example - https://www.youtube.com/watch?v=video_id.
+            zh_Hans: 用于定义要搜索的视频。您可以在 URL 中显示的 YouTube 页面中找到视频 ID。例如 - https://www.youtube.com/watch?v=video_id。
+          label:
+            en_US: video_id
+            ja_JP: video_id
+            pt_BR: video_id
+            zh_Hans: 视频ID
+          llm_description: Used to define the video you want to search.
+          max: null
+          min: null
+          name: video_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Used to set the language for transcripts. The default value is
+              "en". You can find all supported languages in SearchApi documentation.
+            ja_JP: Used to set the language for transcripts. The default value is
+              "en". You can find all supported languages in SearchApi documentation.
+            pt_BR: Used to set the language for transcripts. The default value is
+              "en". You can find all supported languages in SearchApi documentation.
+            zh_Hans: 用于设置成绩单的语言。默认值为“en”。您可以在 SearchApi 文档中找到所有支持的语言。
+          label:
+            en_US: language
+            ja_JP: language
+            pt_BR: language
+            zh_Hans: 语言
+          llm_description: Used to set the language for transcripts.
+          max: null
+          min: null
+          name: language
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          language: ''
+          video_id: ''
+        provider_id: langgenius/searchapi/searchapi
+        provider_name: langgenius/searchapi/searchapi
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: YouTube Transcripts API
+        tool_configurations: {}
+        tool_description: A tool to retrieve transcripts from the specific YouTube
+          video.
+        tool_label: YouTube Transcripts API
+        tool_name: youtube_transcripts_api
+        tool_node_version: '2'
+        tool_parameters:
+          language:
+            type: mixed
+            value: ja
+          video_id:
+            type: mixed
+            value: '{{#1760268201419.text#}}'
+        type: tool
+      height: 52
+      id: '1760268456634'
+      position:
+        x: 1288
+        y: 282
+      positionAbsolute:
+        x: 1288
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1760268456634'
+          - text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5-chat-latest
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: c384056a-67a7-4233-aa9d-e9e874f73d50
+          role: system
+          text: '{{#context#}}
+
+            これはYouTubeの動画です。どのような内容の動画か、日本語で要約してください。'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1760268818382'
+      position:
+        x: 1590
+        y: 282
+      positionAbsolute:
+        x: 1590
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON Parseタイトル
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: 1
+        tool_description: A tool for extracting JSON objects
+        tool_label: JSON Parse
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1760267092511.body#}}'
+          json_filter:
+            type: mixed
+            value: items[0]['snippet']['title']
+        type: tool
+      height: 88
+      id: '1760268946249'
+      position:
+        x: 1590
+        y: 451.08280872376116
+      positionAbsolute:
+        x: 1590
+        y: 451.08280872376116
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: 'タイトル: {{ title }}
+
+          動画の要約
+
+          {{ text }}'
+        title: テンプレート
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1760268946249'
+          - text
+          value_type: string
+          variable: title
+        - value_selector:
+          - '1760268818382'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1760269002720'
+      position:
+        x: 1892
+        y: 282
+      positionAbsolute:
+        x: 1892
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1760269002720'
+          - output
+          value_type: string
+          variable: output
+        selected: false
+        title: 終了
+        type: end
+      height: 88
+      id: '1760269069831'
+      position:
+        x: 2194
+        y: 282
+      positionAbsolute:
+        x: 2194
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -3188.079338391643
+      y: -72.76279236098304
+      zoom: 1.6587815716594572
+  rag_pipeline_variables: []
